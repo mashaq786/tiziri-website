@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIZIRI — Liquid Gold from Morocco</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tifinagh&family=Cinzel:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & VARIABLES
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:         #C9A84C;
+  --gold-bright:  #E8C96A;
+  --gold-pale:    #F5E6B8;
+  --gold-dim:     #8A6820;
+  --dark:         #0D0A04;
+  --dark-warm:    #140E05;
+  --dark-mid:     #1E1408;
+  --dark-card:    #231608;
+  --cream:        #FAF6EE;
+  --sand:         #F0E8D4;
+  --terracotta:   #A0522D;
+  --leaf:         #2D4A2A;
+  --grey:         #998877;
+  --grey-lt:      #BBA890;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 22px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(13,10,4,0.95), transparent);
+  transition: background 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(13,10,4,0.97);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 8px;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(250,246,238,0.5);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold) !important;
+  border: 1px solid rgba(201,168,76,0.4);
+  padding: 8px 18px;
+  transition: background 0.3s, border-color 0.3s !important;
+}
+.nav-cta:hover {
+  background: rgba(201,168,76,0.1) !important;
+  border-color: var(--gold) !important;
+  color: var(--gold-bright) !important;
+}
+
+@media (max-width: 768px) {
+  nav { padding: 18px 24px; }
+  .nav-links { display: none; }
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 40px 80px;
+}
+
+/* Radial light burst behind logo */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Decorative arcs */
+.hero-arc {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -52%);
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.06);
+  pointer-events: none;
+}
+.hero-arc:nth-child(1) { width: 700px; height: 700px; }
+.hero-arc:nth-child(2) { width: 900px; height: 900px; border-style: dashed; border-color: rgba(201,168,76,0.04); }
+.hero-arc:nth-child(3) { width: 1100px; height: 1100px; }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1.2s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-family: 'Noto Sans Tifinagh', sans-serif;
+  font-size: 22px;
+  color: var(--gold);
+  letter-spacing: 12px;
+  margin-bottom: 32px;
+  opacity: 0.75;
+  animation: fadeUp 1.2s 0.1s ease both;
+}
+
+/* THE LOGO MARK — inline SVG */
+.hero-mark {
+  display: block;
+  margin: 0 auto 32px;
+  animation: fadeUp 1.2s 0.2s ease both;
+}
+
+.hero-brand {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(52px, 10vw, 96px);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: clamp(16px, 3vw, 36px);
+  line-height: 1;
+  margin-bottom: 24px;
+  animation: fadeUp 1.2s 0.3s ease both;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  animation: fadeUp 1.2s 0.4s ease both;
+}
+.hero-divider-line {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.hero-divider-line.r { background: linear-gradient(to left, transparent, var(--gold)); }
+.hero-divider-diamond {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(18px, 3vw, 26px);
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 48px;
+  animation: fadeUp 1.2s 0.5s ease both;
+}
+
+.hero-coming {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fadeUp 1.2s 0.6s ease both;
+}
+
+.coming-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--dark);
+  background: var(--gold);
+  padding: 8px 20px;
+  margin-bottom: 6px;
+}
+
+.hero-sub {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--grey);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(201,168,76,0.4);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: fadeUp 1.2s 0.9s ease both;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, rgba(201,168,76,0.4), transparent);
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION SCAFFOLD
+═══════════════════════════════════════════ */
+section { position: relative; }
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+@media (max-width: 768px) { .section-inner { padding: 0 24px; } }
+
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 6px;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 28px;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.section-rule {
+  width: 60px; height: 2px;
+  background: var(--gold);
+  margin-bottom: 28px;
+}
+
+/* ═══════════════════════════════════════════
+   STORY SECTION
+═══════════════════════════════════════════ */
+.story {
+  padding: 140px 0;
+  background: var(--dark-warm);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .story-grid { grid-template-columns: 1fr; gap: 60px; }
+}
+
+.story-text p {
+  font-size: 15px;
+  line-height: 2;
+  color: var(--grey-lt);
+  margin-bottom: 24px;
+}
+
+.story-text p strong {
+  color: var(--cream);
+  font-weight: 400;
+}
+
+.story-pull {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 32px);
+  color: var(--gold);
+  line-height: 1.5;
+  border-left: 2px solid var(--gold);
+  padding-left: 28px;
+  margin: 40px 0;
+}
+
+.story-visual {
+  position: relative;
+}
+
+.story-frame {
+  position: relative;
+  padding: 48px;
+  background: var(--dark-card);
+  border: 1px solid rgba(201,168,76,0.12);
+}
+
+.story-frame::before {
+  content: '';
+  position: absolute;
+  top: -12px; left: -12px;
+  right: 12px; bottom: 12px;
+  border: 1px solid rgba(201,168,76,0.08);
+  pointer-events: none;
+}
+
+.story-mark-large {
+  display: flex;
+  justify-content: center;
+}
+
+.story-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.stat-card {
+  background: var(--dark-mid);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--grey);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   PRODUCTS SECTION
+═══════════════════════════════════════════ */
+.products {
+  padding: 140px 0;
+  background: var(--dark);
+}
+
+.products-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+@media (max-width: 900px) { .products-grid { grid-template-columns: 1fr; } }
+
+.product-card {
+  background: var(--dark-card);
+  padding: 52px 36px 44px;
+  position: relative;
+  transition: transform 0.4s ease, background 0.4s ease;
+  overflow: hidden;
+}
+
+.product-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover { background: #2A1A08; transform: translateY(-4px); }
+.product-card:hover::after { transform: scaleX(1); }
+
+.product-card.featured {
+  background: var(--dark-mid);
+  border: 1px solid rgba(201,168,76,0.18);
+}
+.product-card.featured::after { transform: scaleX(1); opacity: 0.6; }
+
+.product-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dark);
+  background: var(--gold);
+  padding: 5px 12px;
+  position: absolute;
+  top: 24px; right: 24px;
+}
+
+/* Bottle illustration using SVG */
+.product-bottle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.product-category {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 10px;
+}
+
+.product-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.product-desc {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--grey);
+  margin-bottom: 28px;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+.product-price {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.product-price span {
+  font-size: 12px;
+  color: var(--grey);
+  margin-left: 4px;
+}
+
+.product-notify {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(201,168,76,0.6);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding-bottom: 2px;
+  transition: color 0.3s, border-color 0.3s;
+  cursor: pointer;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: 'Jost', sans-serif;
+}
+.product-notify:hover { color: var(--gold); border-color: var(--gold); }
+
+/* Gift set full width */
+.product-gift {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+  background: var(--dark-mid);
+  border: 1px solid rgba(201,168,76,0.15);
+}
+@media (max-width: 900px) { .product-gift { grid-template-columns: 1fr; } }
+
+.gift-visual {
+  background: var(--dark-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  position: relative;
+}
+
+.gift-visual::after {
+  content: '"The perfect introduction to Amazigh liquid gold"';
+  position: absolute;
+  bottom: 20px;
+  left: 0; right: 0;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: rgba(201,168,76,0.45);
+}
+
+.gift-content {
+  padding: 52px 44px;
+}
+
+/* ═══════════════════════════════════════════
+   COOPERATIVES SECTION
+═══════════════════════════════════════════ */
+.cooperatives {
+  padding: 140px 0;
+  background: var(--dark-warm);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Large background Tifinagh character */
+.cooperatives::before {
+  content: 'ⵉ';
+  position: absolute;
+  right: -80px; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Noto Sans Tifinagh', sans-serif;
+  font-size: 600px;
+  color: rgba(201,168,76,0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.coop-grid {
+  display: grid;
+  grid-template-columns: 5fr 4fr;
+  gap: 100px;
+  align-items: start;
+}
+@media (max-width: 900px) { .coop-grid { grid-template-columns: 1fr; gap: 60px; } }
+
+.coop-text p {
+  font-size: 15px;
+  line-height: 2;
+  color: var(--grey-lt);
+  margin-bottom: 20px;
+}
+.coop-text p strong { color: var(--cream); font-weight: 400; }
+
+.coop-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 48px;
+}
+
+.pillar {
+  background: var(--dark-card);
+  padding: 24px 28px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: background 0.3s;
+}
+.pillar:hover { background: var(--dark-mid); }
+
+.pillar-num {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: var(--gold);
+  opacity: 0.5;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.pillar-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.pillar-body {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--grey);
+}
+
+.coop-aside {
+  position: sticky;
+  top: 100px;
+}
+
+.coop-card {
+  background: var(--dark-card);
+  padding: 44px 36px;
+  border: 1px solid rgba(201,168,76,0.1);
+  margin-bottom: 2px;
+}
+
+.coop-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.coop-card-body {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--grey);
+}
+
+.coop-cert {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.coop-cert-icon {
+  font-family: 'Noto Sans Tifinagh', sans-serif;
+  font-size: 28px;
+  color: var(--gold);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.coop-cert-text {
+  font-size: 11px;
+  color: var(--grey-lt);
+  line-height: 1.6;
+}
+
+.coop-cert-text strong {
+  display: block;
+  color: var(--cream);
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   INSTAGRAM SECTION
+═══════════════════════════════════════════ */
+.instagram {
+  padding: 100px 0;
+  background: var(--dark);
+  text-align: center;
+}
+
+.ig-header {
+  margin-bottom: 60px;
+}
+
+.ig-handle {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: 6px;
+  margin-bottom: 12px;
+}
+.ig-handle a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.ig-handle a:hover { color: var(--gold-bright); }
+
+.ig-sub {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--grey);
+}
+
+/* Placeholder grid for social images */
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  margin-bottom: 52px;
+}
+@media (max-width: 900px) { .ig-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 500px) { .ig-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.ig-tile {
+  aspect-ratio: 1;
+  background: var(--dark-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.ig-tile:hover { opacity: 0.7; }
+
+.ig-tile-inner {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Sans Tifinagh', sans-serif;
+  color: rgba(201,168,76,0.15);
+  font-size: clamp(20px, 4vw, 40px);
+  position: relative;
+}
+
+/* Each tile has a slightly different background */
+.ig-tile:nth-child(1) .ig-tile-inner { background: linear-gradient(135deg, #1E1408 0%, #2A1C08 100%); }
+.ig-tile:nth-child(2) .ig-tile-inner { background: linear-gradient(135deg, #140E05 0%, #1E1408 100%); }
+.ig-tile:nth-child(3) .ig-tile-inner { background: linear-gradient(135deg, #231608 0%, #1A1208 100%); }
+.ig-tile:nth-child(4) .ig-tile-inner { background: linear-gradient(135deg, #1A1208 0%, #231A08 100%); }
+.ig-tile:nth-child(5) .ig-tile-inner { background: linear-gradient(135deg, #2A1C08 0%, #140E05 100%); }
+.ig-tile:nth-child(6) .ig-tile-inner { background: linear-gradient(135deg, #1E1408 0%, #2A1808 100%); }
+
+.ig-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.35);
+  padding: 14px 36px;
+  text-decoration: none;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.ig-follow-btn:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+/* ═══════════════════════════════════════════
+   NOTIFY MODAL
+═══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(13,10,4,0.92);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--dark-card);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 52px 44px;
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 0.3s;
+  text-align: center;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none;
+  border: none;
+  color: var(--grey);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.3s;
+}
+.modal-close:hover { color: var(--gold); }
+
+.modal-mark {
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+.modal-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--grey-lt);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-input {
+  background: rgba(201,168,76,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+.modal-input::placeholder { color: var(--grey); }
+.modal-input:focus { border-color: rgba(201,168,76,0.5); }
+
+.modal-submit {
+  background: var(--gold);
+  border: none;
+  color: var(--dark);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 100%;
+}
+.modal-submit:hover { background: var(--gold-bright); }
+
+.modal-note {
+  font-size: 10px;
+  color: var(--grey);
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--dark-warm);
+  border-top: 1px solid rgba(201,168,76,0.08);
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 8px;
+}
+.footer-tifinagh {
+  font-family: 'Noto Sans Tifinagh', sans-serif;
+  font-size: 14px;
+  color: rgba(201,168,76,0.4);
+  letter-spacing: 6px;
+  margin-top: 4px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--grey);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+.footer-copy {
+  font-size: 10px;
+  color: rgba(250,246,238,0.2);
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  footer { flex-direction: column; text-align: center; padding: 40px 24px; }
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-mark">
+      <svg width="60" height="60" viewBox="0 0 280 280" fill="none">
+        <circle cx="140" cy="140" r="138" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+        <text x="140" y="60"  font-family="'Noto Sans Tifinagh',sans-serif" font-size="52" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+        <text x="228" y="193" font-family="'Noto Sans Tifinagh',sans-serif" font-size="52" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵣ</text>
+        <text x="52"  y="193" font-family="'Noto Sans Tifinagh',sans-serif" font-size="52" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵔ</text>
+        <text x="140" y="148" font-family="'Noto Sans Tifinagh',sans-serif" font-size="100" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+      </svg>
+    </div>
+    <div class="modal-title">Be First to Know</div>
+    <p class="modal-sub">TIZIRI is coming soon. Join the waitlist and receive an exclusive early access offer when we launch.</p>
+    <div class="modal-form">
+      <input class="modal-input" type="text"  placeholder="Your name" id="modal-name"/>
+      <input class="modal-input" type="email" placeholder="Your email address" id="modal-email"/>
+      <button class="modal-submit" onclick="submitWaitlist()">Join the Waitlist</button>
+    </div>
+    <p class="modal-note">No spam. One email when we launch.</p>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">TIZIRI</a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#cooperatives">Cooperatives</a></li>
+    <li><a href="#" class="nav-cta" onclick="openModal(); return false;">Notify Me</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-arc"></div>
+  <div class="hero-arc"></div>
+  <div class="hero-arc"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">ⵜⵉⵣⵉⵔⵉ</div>
+
+    <!-- Lettermark -->
+    <svg class="hero-mark" width="160" height="160" viewBox="0 0 280 280" fill="none">
+      <defs>
+        <radialGradient id="hg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <filter id="hcg" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <circle cx="140" cy="140" r="138" fill="url(#hg)"/>
+      <circle cx="140" cy="140" r="138" stroke="rgba(201,168,76,0.1)" stroke-width="0.8" fill="none"/>
+      <circle cx="140" cy="140" r="90"  stroke="rgba(201,168,76,0.08)" stroke-width="0.6" fill="none" stroke-dasharray="2 8"/>
+      <circle cx="140" cy="140" r="52"  stroke="rgba(201,168,76,0.15)" stroke-width="0.8" fill="rgba(201,168,76,0.04)"/>
+      <line x1="140" y1="140" x2="140" y2="28"  stroke="rgba(201,168,76,0.07)" stroke-width="0.7"/>
+      <line x1="140" y1="140" x2="238" y2="192" stroke="rgba(201,168,76,0.07)" stroke-width="0.7"/>
+      <line x1="140" y1="140" x2="42"  y2="192" stroke="rgba(201,168,76,0.07)" stroke-width="0.7"/>
+      <text x="140" y="28"  font-family="'Noto Sans Tifinagh',sans-serif" font-size="48" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+      <text x="238" y="192" font-family="'Noto Sans Tifinagh',sans-serif" font-size="48" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵣ</text>
+      <text x="42"  y="192" font-family="'Noto Sans Tifinagh',sans-serif" font-size="48" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵔ</text>
+      <g filter="url(#hcg)">
+        <text x="140" y="148" font-family="'Noto Sans Tifinagh',sans-serif" font-size="90" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+      </g>
+      <circle cx="140" cy="140" r="4" fill="#C9A84C" opacity="0.6"/>
+    </svg>
+
+    <h1 class="hero-brand">TIZIRI</h1>
+
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-diamond"></div>
+      <div class="hero-divider-line r"></div>
+    </div>
+
+    <p class="hero-tagline">Liquid Gold from Morocco</p>
+
+    <div class="hero-coming">
+      <div class="coming-badge">Coming Soon</div>
+      <p class="hero-sub">Cold-pressed argan & olive oils from the Amazigh cooperatives of the Atlas Mountains</p>
+      <br>
+      <a href="#" onclick="openModal(); return false;" style="display:inline-flex; align-items:center; gap:10px; font-family:'Cinzel',serif; font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); border:1px solid rgba(201,168,76,0.4); padding:14px 32px; text-decoration:none; margin-top:12px; transition:background 0.3s;"
+        onmouseover="this.style.background='rgba(201,168,76,0.1)'"
+        onmouseout="this.style.background='transparent'">
+        Notify Me at Launch
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ══ STORY ══ -->
+<section class="story" id="story">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-text">
+        <p class="section-label reveal">Our Story</p>
+        <h2 class="section-title reveal reveal-delay-1">The light Morocco<br><em>gives the world</em></h2>
+        <div class="section-rule reveal reveal-delay-2"></div>
+
+        <p class="reveal reveal-delay-2">
+          TIZIRI — <strong>moonlight</strong> in Tamazight — was born from a simple belief: that the finest oils in the world deserve to be known. For centuries, the Amazigh people of southern Morocco's Souss-Massa valley have hand-harvested argan fruit and cold-pressed its kernels into one of the rarest, most nutrient-dense oils on earth.
+        </p>
+
+        <div class="story-pull reveal reveal-delay-3">
+          "The argan tree exists nowhere else on earth. It grows in the stones of the Anti-Atlas, tended by women who have passed down the craft for generations."
+        </div>
+
+        <p class="reveal reveal-delay-3">
+          We source exclusively from <strong>female-led Amazigh cooperatives</strong> — communities who own their harvest, set their own prices, and pass the knowledge to their daughters. Every bottle of TIZIRI is a direct line from those hands to yours.
+        </p>
+
+        <p class="reveal reveal-delay-4">
+          Our name is written in <strong>Tifinagh</strong> — the ancient script of the Berber people, officially recognised by Morocco since 2003. We carry that script on every label because the people behind this oil deserve to be named in their own language.
+        </p>
+      </div>
+
+      <div class="story-visual reveal reveal-delay-2">
+        <div class="story-frame">
+          <div class="story-mark-large">
+            <svg width="220" height="220" viewBox="0 0 280 280" fill="none">
+              <defs>
+                <radialGradient id="sg" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.1"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </radialGradient>
+                <filter id="scg" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="10" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <circle cx="140" cy="140" r="138" fill="url(#sg)"/>
+              <circle cx="140" cy="140" r="100" stroke="rgba(201,168,76,0.12)" stroke-width="0.8" fill="none" stroke-dasharray="3 10"/>
+              <circle cx="140" cy="140" r="60"  stroke="rgba(201,168,76,0.18)" stroke-width="0.8" fill="rgba(201,168,76,0.04)"/>
+              <line x1="140" y1="140" x2="140" y2="28"  stroke="rgba(201,168,76,0.08)" stroke-width="0.8"/>
+              <line x1="140" y1="140" x2="238" y2="192" stroke="rgba(201,168,76,0.08)" stroke-width="0.8"/>
+              <line x1="140" y1="140" x2="42"  y2="192" stroke="rgba(201,168,76,0.08)" stroke-width="0.8"/>
+              <text x="140" y="28"  font-family="'Noto Sans Tifinagh',sans-serif" font-size="48" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+              <text x="238" y="192" font-family="'Noto Sans Tifinagh',sans-serif" font-size="48" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵣ</text>
+              <text x="42"  y="192" font-family="'Noto Sans Tifinagh',sans-serif" font-size="48" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵔ</text>
+              <g filter="url(#scg)">
+                <text x="140" y="148" font-family="'Noto Sans Tifinagh',sans-serif" font-size="90" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+              </g>
+              <circle cx="140" cy="140" r="4.5" fill="#C9A84C" opacity="0.65"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="story-stats">
+          <div class="stat-card">
+            <div class="stat-number">25M</div>
+            <div class="stat-label">Years the argan tree has grown in Morocco</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Female-led cooperative sourcing</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1st</div>
+            <div class="stat-label">UK brand using Tifinagh script on labels</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">Cold</div>
+            <div class="stat-label">Pressed only — no heat, no refinement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCTS ══ -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <div class="products-header">
+      <p class="section-label reveal">The Range</p>
+      <h2 class="section-title reveal reveal-delay-1">Four oils.<br><em>One story.</em></h2>
+      <div class="section-rule reveal reveal-delay-2" style="margin: 0 auto 20px;"></div>
+      <p class="reveal reveal-delay-2" style="font-size:14px; color:var(--grey); max-width:480px; margin:0 auto; line-height:1.8;">
+        Each TIZIRI oil is cold-pressed, unblended, and traceable to a named cooperative in southern Morocco. Pure by principle. Rare by nature.
+      </p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1: Cosmetic Argan 50ml -->
+      <div class="product-card featured reveal">
+        <span class="product-badge">Hero</span>
+        <div class="product-bottle">
+          <svg width="80" height="160" viewBox="0 0 80 160" fill="none">
+            <rect x="28" y="0"  width="24" height="14" rx="3" fill="#2A1C0A"/>
+            <rect x="22" y="14" width="36" height="16" rx="2" fill="#C9A84C" opacity="0.7"/>
+            <rect x="10" y="30" width="60" height="118" rx="5" fill="#1E1408"/>
+            <rect x="14" y="44" width="52" height="96" rx="3" fill="#231608"/>
+            <g transform="translate(40,78) scale(0.13)">
+              <circle cx="0" cy="0" r="52" stroke="rgba(201,168,76,0.2)" stroke-width="1.5" fill="rgba(201,168,76,0.04)"/>
+              <text x="0" y="-128" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+              <text x="111" y="65" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵣ</text>
+              <text x="-111" y="65" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵔ</text>
+              <text x="0" y="8" font-family="'Noto Sans Tifinagh',sans-serif" font-size="90" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+            </g>
+            <text x="40" y="113" font-family="'Cinzel',serif" font-size="5.5" fill="#FAF6EE" text-anchor="middle" letter-spacing="3">TIZIRI</text>
+            <line x1="18" y1="119" x2="62" y2="119" stroke="#C9A84C" stroke-width="0.3" opacity="0.4"/>
+            <text x="40" y="128" font-family="'Cormorant Garamond',serif" font-style="italic" font-size="5" fill="#C9A84C" text-anchor="middle">Pure Argan Oil</text>
+            <text x="40" y="137" font-family="'Jost',sans-serif" font-size="4.5" fill="rgba(250,246,238,0.3)" text-anchor="middle" letter-spacing="2">50ml</text>
+          </svg>
+        </div>
+        <p class="product-category">Cosmetic · Skincare</p>
+        <h3 class="product-name">Pure Cosmetic<br>Argan Oil</h3>
+        <p class="product-desc">The original liquid gold. Cold-pressed from hand-cracked kernels by the women of the Souss-Massa cooperative. Rich in vitamin E and oleic acid. For face, body and hair.</p>
+        <div class="product-footer">
+          <div class="product-price">£24 <span>/ 50ml</span></div>
+          <button class="product-notify" onclick="openModal()">Notify Me</button>
+        </div>
+      </div>
+
+      <!-- Product 2: Culinary Argan -->
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-bottle">
+          <svg width="90" height="160" viewBox="0 0 90 160" fill="none">
+            <ellipse cx="45" cy="14" rx="14" ry="7" fill="#8B6914"/>
+            <rect x="32" y="7" width="26" height="14" rx="2" fill="#A07820"/>
+            <rect x="8" y="21" width="74" height="128" rx="7" fill="#1A1208"/>
+            <rect x="12" y="36" width="66" height="104" rx="4" fill="#1E1408"/>
+            <g transform="translate(45,78) scale(0.12)">
+              <circle cx="0" cy="0" r="52" stroke="rgba(201,168,76,0.2)" stroke-width="1.5" fill="rgba(201,168,76,0.04)"/>
+              <text x="0" y="-128" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+              <text x="111" y="65" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵣ</text>
+              <text x="-111" y="65" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵔ</text>
+              <text x="0" y="8" font-family="'Noto Sans Tifinagh',sans-serif" font-size="90" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+            </g>
+            <text x="45" y="115" font-family="'Cinzel',serif" font-size="5" fill="#FAF6EE" text-anchor="middle" letter-spacing="3">TIZIRI</text>
+            <line x1="18" y1="121" x2="72" y2="121" stroke="#C9A84C" stroke-width="0.3" opacity="0.4"/>
+            <text x="45" y="130" font-family="'Cormorant Garamond',serif" font-style="italic" font-size="5" fill="#C9A84C" text-anchor="middle">Culinary Argan Oil</text>
+            <text x="45" y="139" font-family="'Jost',sans-serif" font-size="4.5" fill="rgba(250,246,238,0.3)" text-anchor="middle" letter-spacing="2">250ml</text>
+          </svg>
+        </div>
+        <p class="product-category">Culinary · Food</p>
+        <h3 class="product-name">Pure Culinary<br>Argan Oil</h3>
+        <p class="product-desc">Nutty, complex and utterly distinctive. Drizzle over couscous, hummus, grilled fish, or finish a tagine. Cold-pressed from lightly roasted kernels — the taste of the Atlas mountains.</p>
+        <div class="product-footer">
+          <div class="product-price">£22 <span>/ 250ml</span></div>
+          <button class="product-notify" onclick="openModal()">Notify Me</button>
+        </div>
+      </div>
+
+      <!-- Product 3: Olive Oil -->
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-bottle">
+          <svg width="70" height="160" viewBox="0 0 70 160" fill="none">
+            <rect x="24" y="0" width="22" height="24" rx="3" fill="#2A1C0A"/>
+            <rect x="10" y="24" width="50" height="128" rx="5" fill="#1A1208"/>
+            <rect x="14" y="38" width="42" height="106" rx="3" fill="#1E1408"/>
+            <g transform="translate(35,78) scale(0.1)">
+              <circle cx="0" cy="0" r="52" stroke="rgba(201,168,76,0.2)" stroke-width="1.5" fill="rgba(201,168,76,0.04)"/>
+              <text x="0" y="-128" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+              <text x="111" y="65" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵣ</text>
+              <text x="-111" y="65" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵔ</text>
+              <text x="0" y="8" font-family="'Noto Sans Tifinagh',sans-serif" font-size="90" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+            </g>
+            <text x="35" y="116" font-family="'Cinzel',serif" font-size="4.5" fill="#FAF6EE" text-anchor="middle" letter-spacing="2.5">TIZIRI</text>
+            <line x1="16" y1="122" x2="54" y2="122" stroke="#C9A84C" stroke-width="0.3" opacity="0.4"/>
+            <text x="35" y="131" font-family="'Cormorant Garamond',serif" font-style="italic" font-size="4.5" fill="#C9A84C" text-anchor="middle">Cold-Pressed Olive</text>
+            <text x="35" y="140" font-family="'Jost',sans-serif" font-size="4" fill="rgba(250,246,238,0.3)" text-anchor="middle" letter-spacing="2">500ml</text>
+          </svg>
+        </div>
+        <p class="product-category">Culinary · Food</p>
+        <h3 class="product-name">Cold-Pressed<br>Olive Oil</h3>
+        <p class="product-desc">From centuries-old olive groves in the Moroccan foothills. First cold press, unfiltered, with a grassy peppery finish. Extraordinary on bread, salads, and roasted vegetables.</p>
+        <div class="product-footer">
+          <div class="product-price">£20 <span>/ 500ml</span></div>
+          <button class="product-notify" onclick="openModal()">Notify Me</button>
+        </div>
+      </div>
+
+      <!-- Gift Set — full width -->
+      <div class="product-card product-gift reveal">
+        <div class="gift-visual">
+          <div style="display:flex; gap:20px; align-items:flex-end;">
+            <!-- Three bottles together -->
+            <svg width="50" height="130" viewBox="0 0 80 160" fill="none">
+              <rect x="28" y="0"  width="24" height="14" rx="3" fill="#2A1C0A"/>
+              <rect x="22" y="14" width="36" height="16" rx="2" fill="#C9A84C" opacity="0.7"/>
+              <rect x="10" y="30" width="60" height="118" rx="5" fill="#1E1408"/>
+              <g transform="translate(40,82) scale(0.1)">
+                <text x="0" y="-128" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+                <text x="0" y="8" font-family="'Noto Sans Tifinagh',sans-serif" font-size="90" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+              </g>
+            </svg>
+            <svg width="60" height="155" viewBox="0 0 90 160" fill="none">
+              <ellipse cx="45" cy="14" rx="14" ry="7" fill="#8B6914"/>
+              <rect x="8" y="21" width="74" height="128" rx="7" fill="#1A1208"/>
+              <g transform="translate(45,82) scale(0.1)">
+                <text x="0" y="-128" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+                <text x="0" y="8" font-family="'Noto Sans Tifinagh',sans-serif" font-size="90" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+              </g>
+            </svg>
+            <svg width="46" height="140" viewBox="0 0 70 160" fill="none">
+              <rect x="24" y="0" width="22" height="24" rx="3" fill="#2A1C0A"/>
+              <rect x="10" y="24" width="50" height="128" rx="5" fill="#1A1208"/>
+              <g transform="translate(35,82) scale(0.09)">
+                <text x="0" y="-128" font-family="'Noto Sans Tifinagh',sans-serif" font-size="58" fill="#C9A84C" text-anchor="middle" dominant-baseline="central">ⵜ</text>
+                <text x="0" y="8" font-family="'Noto Sans Tifinagh',sans-serif" font-size="90" fill="#FAF6EE" text-anchor="middle" dominant-baseline="central">ⵉ</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="gift-content">
+          <span class="product-badge" style="position:relative; top:auto; right:auto; display:inline-block; margin-bottom:16px;">Best Gift</span>
+          <p class="product-category">Gift Set · Limited</p>
+          <h3 class="product-name">The Moroccan<br>Kitchen Gift Set</h3>
+          <p class="product-desc">Three TIZIRI oils in one beautifully presented gift box — Pure Cosmetic Argan Oil (50ml), Culinary Argan Oil (250ml), and Cold-Pressed Olive Oil (500ml). A complete introduction to the liquid gold of Morocco. Comes with a printed card explaining the Amazigh cooperatives behind each oil.</p>
+          <div class="product-footer">
+            <div class="product-price">£55 <span>/ gift set</span></div>
+            <button class="product-notify" onclick="openModal()">Notify Me</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ COOPERATIVES ══ -->
+<section class="cooperatives" id="cooperatives">
+  <div class="section-inner">
+    <div class="coop-grid">
+      <div class="coop-text">
+        <p class="section-label reveal">The Source</p>
+        <h2 class="section-title reveal reveal-delay-1">The Amazigh<br><em>Cooperatives</em></h2>
+        <div class="section-rule reveal reveal-delay-2"></div>
+
+        <p class="reveal reveal-delay-2">
+          The <strong>argan tree</strong> — Argania spinosa — grows only in a 800,000 hectare biosphere in southwestern Morocco. UNESCO designated this region a World Biosphere Reserve in 1998. The tree itself can live for 200 years. Its fruit, harvested once a year, yields a kernel containing one of nature's most remarkable oils.
+        </p>
+
+        <p class="reveal reveal-delay-3">
+          For centuries this harvest has been the work of <strong>Amazigh women</strong>. The process of cracking each kernel by hand — two stones, one precise strike — cannot be mechanised. A single litre of argan oil requires the manual cracking of approximately 30kg of fruit. It is one of the most labour-intensive food products on earth.
+        </p>
+
+        <p class="reveal reveal-delay-3">
+          TIZIRI works directly with <strong>female-led cooperatives</strong> in the Souss-Massa region — organisations that are owned and governed by the women who do the work. We pay above market price, we provide traceability from cooperative to customer, and we name the communities behind each batch.
+        </p>
+
+        <div class="coop-pillars reveal reveal-delay-4">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div>
+              <div class="pillar-title">Direct Sourcing</div>
+              <div class="pillar-body">No brokers, no intermediaries. We buy directly from the cooperative at a price negotiated with the women who set it.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div>
+              <div class="pillar-title">Full Traceability</div>
+              <div class="pillar-body">Every TIZIRI product carries a batch reference traceable to the cooperative and harvest season it came from.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <div>
+              <div class="pillar-title">Cultural Respect</div>
+              <div class="pillar-body">Our brand uses the Tifinagh script — the indigenous writing of the Amazigh people — on every label. Their language, their culture, their name.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coop-aside reveal reveal-delay-2">
+        <div class="coop-card">
+          <div class="coop-card-title">"The argan tree is the Amazigh tree. It belongs to us the way the mountains belong to us."</div>
+          <div class="coop-card-body">The women of the Souss-Massa cooperatives have been pressing argan oil for generations. TIZIRI exists to bring their work to the world — and to make sure they are paid and credited for it.</div>
+        </div>
+
+        <div class="coop-cert">
+          <div class="coop-cert-icon">ⵉ</div>
+          <div class="coop-cert-text">
+            <strong>Amazigh Cooperative Sourcing</strong>
+            All TIZIRI argan oil is sourced from female-led cooperatives in the UNESCO Arganeraie Biosphere Reserve, Souss-Massa, Morocco.
+          </div>
+        </div>
+
+        <div class="coop-cert" style="margin-top:2px; background:rgba(45,74,42,0.15); border-color:rgba(45,74,42,0.3);">
+          <div class="coop-cert-icon" style="color:#6A9A66;">⵿</div>
+          <div class="coop-cert-text">
+            <strong>UNESCO World Biosphere Reserve</strong>
+            The Arganeraie — home of the argan tree — has been a protected UNESCO biosphere since 1998, covering 2.5 million hectares of southwest Morocco.
+          </div>
+        </div>
+
+        <div style="margin-top: 28px; text-align:center;">
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; color:var(--grey); line-height:1.7; margin-bottom:20px;">Want to know more about the people behind TIZIRI? Follow us on Instagram for stories from the cooperatives.</p>
+          <a href="https://instagram.com/tizirio_uk" target="_blank"
+            style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); border:1px solid rgba(201,168,76,0.3); padding:12px 24px; text-decoration:none; display:inline-block; transition:background 0.3s;"
+            onmouseover="this.style.background='rgba(201,168,76,0.1)'"
+            onmouseout="this.style.background='transparent'">
+            Follow Our Story
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INSTAGRAM ══ -->
+<section class="instagram" id="instagram">
+  <div class="section-inner">
+    <div class="ig-header">
+      <p class="section-label reveal" style="text-align:center;">Follow Along</p>
+      <div class="ig-handle reveal reveal-delay-1">
+        <a href="https://instagram.com/tiziri.uk" target="_blank">@tiziri.uk</a>
+      </div>
+      <p class="ig-sub reveal reveal-delay-2">Stories from the Atlas Mountains · Behind the brand · Early access previews</p>
+    </div>
+
+    <div class="ig-grid reveal reveal-delay-1">
+      <div class="ig-tile"><div class="ig-tile-inner">ⵜ</div></div>
+      <div class="ig-tile"><div class="ig-tile-inner">ⵉ</div></div>
+      <div class="ig-tile"><div class="ig-tile-inner">ⵣ</div></div>
+      <div class="ig-tile"><div class="ig-tile-inner">ⵉ</div></div>
+      <div class="ig-tile"><div class="ig-tile-inner">ⵔ</div></div>
+      <div class="ig-tile"><div class="ig-tile-inner">ⵉ</div></div>
+    </div>
+
+    <a href="https://instagram.com/tiziri.uk" target="_blank" class="ig-follow-btn reveal reveal-delay-2">
+      Follow on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>
+    <div class="footer-brand">TIZIRI</div>
+    <div class="footer-tifinagh">ⵜⵉⵣⵉⵔⵉ</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#cooperatives">Cooperatives</a></li>
+    <li><a href="mailto:hello@tiziri.co.uk">hello@tiziri.co.uk</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 TIZIRI · tiziri.co.uk · London, UK</div>
+</footer>
+
+<script>
+  // ── Nav scroll ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Modal ──
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modal').addEventListener('click', e => {
+    if (e.target === document.getElementById('modal')) closeModal();
+  });
+
+  function submitWaitlist() {
+    const name  = document.getElementById('modal-name').value.trim();
+    const email = document.getElementById('modal-email').value.trim();
+    if (!email || !email.includes('@')) {
+      document.getElementById('modal-email').style.borderColor = '#C9A84C';
+      return;
+    }
+    // Replace with Mailchimp/Klaviyo integration
+    document.querySelector('.modal-form').innerHTML = `
+      <div style="padding:20px 0; text-align:center;">
+        <div style="font-family:'Noto Sans Tifinagh',sans-serif; font-size:36px; color:#C9A84C; margin-bottom:12px;">ⵉ</div>
+        <div style="font-family:'Cinzel',serif; font-size:14px; color:#E8C96A; letter-spacing:3px; margin-bottom:8px;">You're on the list</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; color:#998877;">We'll be in touch when TIZIRI launches.</div>
+      </div>`;
+  }
+</script>
+</body>
+</html>
