@@ -1475,20 +1475,30 @@ footer {
   });
 
   function submitWaitlist() {
-    const name  = document.getElementById('modal-name').value.trim();
-    const email = document.getElementById('modal-email').value.trim();
-    if (!email || !email.includes('@')) {
-      document.getElementById('modal-email').style.borderColor = '#C9A84C';
-      return;
-    }
-    // Replace with Mailchimp/Klaviyo integration
+  const name  = document.getElementById('modal-name').value.trim();
+  const email = document.getElementById('modal-email').value.trim();
+  if (!email || !email.includes('@')) return;
+
+  // Send to Netlify Forms
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      'form-name': 'waitlist',
+      name, email
+    }).toString()
+  }).then(() => {
     document.querySelector('.modal-form').innerHTML = `
       <div style="padding:20px 0; text-align:center;">
-        <div style="font-family:'Noto Sans Tifinagh',sans-serif; font-size:36px; color:#C9A84C; margin-bottom:12px;">ⵉ</div>
-        <div style="font-family:'Cinzel',serif; font-size:14px; color:#E8C96A; letter-spacing:3px; margin-bottom:8px;">You're on the list</div>
-        <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; color:#998877;">We'll be in touch when TIZIRI launches.</div>
+        <div style="font-size:36px; color:#C9A84C; margin-bottom:12px;">ⵉ</div>
+        <div style="font-family:'Cinzel',serif; color:#E8C96A; letter-spacing:3px;">You're on the list</div>
       </div>`;
+  });
   }
 </script>
+<form name="waitlist" netlify hidden>
+  <input type="text"  name="name"  />
+  <input type="email" name="email" />
+</form>
 </body>
 </html>
